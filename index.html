@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从 0 做视频号免费短剧</title>
+<!--
+品类：编辑型数据报告（DESIGN-网页 第一节第 5 类）
+旋钮：变化度 5 / 动效 1 / 密度 7
+字阶：12 / 14 / 17 / 21 / 26 / 42
+间距：4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96
+圆角：0（编辑体）
+色板：底 #F4F0E6 / 主 #1B2836 / 强调 #A8452C / 中性 #5E6670 #D9D2C3 #EAE4D6
+图片：同目录 视频号免费短剧入行/img/（视频号免费剧集实拆截图）
+-->
+<style>
+:root{
+  --bg:#F4F0E6; --ink:#1B2836; --acc:#A8452C;
+  --mute:#5E6670; --line:#D9D2C3; --soft:#EAE4D6; --on-dark:#F4F0E6;
+  --font:"PingFang SC","Hiragino Sans GB",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:14px/1.6 var(--font)}
+.wrap{max-width:1200px;margin:0 auto;padding:64px 48px 96px}
+h1{font-size:42px;line-height:1.2;font-weight:700}
+.sub{font-size:17px;color:var(--mute);margin-top:12px}
+.ask{margin-top:32px;border-left:4px solid var(--acc);background:var(--soft);padding:16px 32px}
+.ask ol{list-style:none}
+.ask li{font-size:17px;padding:8px 0}
+.ask li+li{border-top:1px solid var(--line)}
+.ask a{color:var(--ink);text-decoration:none}
+.ask a:hover{color:var(--acc)}
+.ask a:focus-visible{outline:2px solid var(--acc)}
+.verdict{display:grid;grid-template-columns:repeat(4,1fr);margin-top:32px;border-top:2px solid var(--ink)}
+.verdict div{padding:16px 16px 16px 0;border-right:1px solid var(--line)}
+.verdict div+div{padding-left:16px}
+.verdict div:last-child{border-right:0}
+.verdict b{display:block;font-size:26px;line-height:1.2}
+.verdict span{font-size:14px;color:var(--mute)}
+section{margin-top:96px}
+h2{font-size:26px;line-height:1.35;font-weight:700;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+h3{font-size:17px;font-weight:700;margin-bottom:16px}
+.mt{margin-top:48px}
+.row{display:grid;gap:48px;margin-top:48px}
+.c2{grid-template-columns:1fr 1fr}
+.c32{grid-template-columns:3fr 2fr}
+.c544{grid-template-columns:5fr 4fr 4fr}
+.pts{list-style:none;margin-top:24px}
+.pts li{font-size:17px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pts li b{color:var(--acc)}
+.src{font-size:12px;color:var(--mute);margin-top:24px;line-height:1.7}
+.note{font-size:12px;color:var(--mute);margin-top:8px}
+/* 剧照 */
+.shots{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.shots4{grid-template-columns:repeat(4,1fr)}
+.shots figure img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:var(--soft)}
+.shots figcaption{margin-top:8px;font-size:14px;color:var(--mute)}
+.shots figcaption b{display:block;font-size:17px;color:var(--ink)}
+/* 条形图 */
+.bars .b{display:grid;grid-template-columns:168px 1fr 96px;align-items:center;gap:12px;padding:4px 0}
+.bars .t{height:24px;background:var(--soft)}
+.bars .f{height:100%;background:var(--ink)}
+.bars .f.a{background:var(--acc)}
+.bars .f.m{background:var(--line)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+/* 形态 */
+.kinds div{display:grid;grid-template-columns:120px 1fr 96px;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.kinds b{font-size:17px}
+.kinds span{color:var(--mute)}
+.kinds i{font-style:normal;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.kinds .you{background:var(--soft)}
+.kinds .you b,.kinds .you i{color:var(--acc)}
+.kinds .you b{padding-left:8px}
+.kinds .you i{padding-right:8px}
+/* 步骤条 */
+.strip{display:grid;grid-template-columns:repeat(10,1fr);border-top:2px solid var(--ink)}
+.strip>div{padding:12px 8px 16px;border-right:1px solid var(--line)}
+.strip>div:last-child{border-right:0}
+.strip .no{font-size:21px;font-weight:700}
+.strip .h{font-size:14px;font-weight:700;margin-top:4px}
+.strip .d{font-size:12px;color:var(--mute);margin-top:4px}
+.strip .hot{background:var(--acc);color:var(--on-dark)}
+.strip .hot .d{color:var(--on-dark)}
+.strip .pre{background:var(--soft)}
+.phase{display:grid;grid-template-columns:1fr 2fr 4fr 2fr 1fr;gap:8px;margin-top:8px}
+.phase span{border-top:2px solid var(--ink);padding-top:4px;font-size:12px;color:var(--mute)}
+/* 流程 */
+.flow{display:flex;align-items:stretch}
+.flow .n{flex:1;border:1px solid var(--ink);padding:16px;position:relative}
+.flow .n+.n{margin-left:24px}
+.flow .n+.n::before{content:"";position:absolute;left:-25px;top:50%;width:16px;height:2px;background:var(--ink)}
+.flow .n+.n::after{content:"";position:absolute;left:-10px;top:calc(50% - 5px);border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:8px solid var(--ink)}
+.flow .k{font-size:12px;color:var(--mute)}
+.flow .h{font-size:17px;font-weight:700;margin-top:4px}
+.flow .d{font-size:14px;color:var(--mute);margin-top:4px}
+.flow .n.gap{border:2px solid var(--acc)}
+.flow .n.gap .k{color:var(--acc);font-weight:700}
+.flow.solo .n::before,.flow.solo .n::after{display:none}
+/* 分类梯 */
+.ladder div{display:grid;grid-template-columns:72px 1fr;border-bottom:1px solid var(--line)}
+.ladder div>*{padding:12px 8px}
+.ladder .lv{font-size:21px;font-weight:700}
+.ladder .you{background:var(--soft)}
+.ladder .you .lv{color:var(--acc)}
+.ladder p b{display:block}
+/* 标识 */
+.mark{display:grid;grid-template-columns:136px 1fr;gap:16px;align-items:start}
+.mark img{width:136px;aspect-ratio:9/16;object-fit:cover;display:block}
+.callout{list-style:none}
+.callout li{padding:4px 0;border-bottom:1px solid var(--line)}
+.callout li.hd{font-weight:700;border-bottom:2px solid var(--ink)}
+.callout li.gap{margin-top:12px}
+/* 阶梯 */
+.steps{display:flex;align-items:flex-end;gap:8px;height:200px}
+.steps div{flex:1;background:var(--ink);color:var(--on-dark);display:flex;flex-direction:column;padding:8px;white-space:nowrap;font-size:12px}
+.steps div b{font-size:17px}
+.steps .x{background:var(--acc)}
+/* 漏斗 */
+.funnel{display:flex}
+.funnel div{flex:1;text-align:center;padding:12px 4px;border-left:1px solid var(--line)}
+.funnel div:first-child{border-left:0}
+.funnel b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.funnel span{font-size:12px;color:var(--mute)}
+.funnel .x b{color:var(--acc)}
+/* 甘特 */
+.gantt .g{display:grid;grid-template-columns:120px repeat(4,1fr);gap:4px;align-items:center;height:40px;border-bottom:1px solid var(--line)}
+.gantt .g.hd{font-size:12px;color:var(--mute);height:32px}
+.gantt .bar{height:28px;font-size:12px;padding:4px 8px;white-space:nowrap;line-height:20px}
+.gantt .p{background:var(--line)}
+.gantt .r{background:var(--ink);color:var(--on-dark)}
+.gantt .s{background:var(--acc);color:var(--on-dark)}
+/* 三件事 */
+.three{list-style:none;border-top:2px solid var(--ink)}
+.three li{display:grid;grid-template-columns:136px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.three b{font-size:17px}
+.three span{color:var(--mute)}
+/* 矩阵 */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:700;padding:8px;border-bottom:2px solid var(--ink)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.mx td,.mx th{text-align:center;white-space:nowrap}
+.mx td:first-child,.mx th:first-child,.mx td:last-child,.mx th:last-child{text-align:left}
+.mx tr.grp td{background:var(--soft);font-size:12px;color:var(--mute);text-align:left;padding:4px 8px}
+.dot{display:inline-block;width:14px;height:14px;border:2px solid var(--line)}
+.dot.y{background:var(--ink);border-color:var(--ink)}
+.dot.c{border-color:var(--ink)}
+.lic{font-weight:700}
+.lic.bad{color:var(--acc)}
+.legend{display:flex;gap:24px;font-size:12px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+/* 广电点名表 */
+.ban td{vertical-align:top}
+.ban td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:0 8px;font-size:12px;line-height:24px;white-space:nowrap}
+.tag.x{background:var(--acc);color:var(--on-dark)}
+.tag.d{background:var(--ink);color:var(--on-dark)}
+.tag.s{background:var(--line);color:var(--ink)}
+/* 禁后改做 */
+.swap>div{display:grid;grid-template-columns:184px 48px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.swap>div:first-child{border-top:2px solid var(--ink)}
+.swap .from b{display:block;font-size:17px}
+.swap .from span{font-size:12px;color:var(--mute)}
+.swap .arr{position:relative}
+.swap .arr::before{content:"";position:absolute;left:4px;right:12px;top:12px;height:2px;background:var(--ink)}
+.swap .arr::after{content:"";position:absolute;right:4px;top:7px;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:8px solid var(--ink)}
+.swap ul{list-style:none}
+.swap li{padding:4px 0}
+.swap li b{font-weight:700}
+.swap li span{color:var(--mute)}
+.next{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-top:2px solid var(--ink)}
+.next div{padding:16px 16px 0 0}
+.next div+div{padding-left:16px;border-left:1px solid var(--line)}
+.next b{font-size:17px;display:block}
+.next span{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>从 0 做视频号免费短剧</h1>
+<p class="sub">2026-12-07</p>
+
+<div class="ask">
+  <ol>
+    <li><a href="#q1">视频号免费短剧都有哪些类型</a></li>
+    <li><a href="#q2">从0开始做一部免费短剧的流程是什么</a></li>
+    <li><a href="#q3">怎么样流水线批量化制作</a></li>
+    <li><a href="#q4">有哪些现成的成熟的短剧工作台</a></li>
+  </ol>
+</div>
+
+<div class="verdict">
+  <div><b>讨公道剧</b><span>被看低的人当众翻身，多为 AI 仿真人</span></div>
+  <div><b>9 步出片</b><span>写、造、交，再提审拿编号上架</span></div>
+  <div><b>15 人 20 天一部</b><span>头部 AI 漫剧团队做 60 集；真人剧 2–3 个月</span></div>
+  <div><b>9 个工作台</b><span>都不能直接上架视频号；火宝禁商用</span></div>
+</div>
+
+<!-- 1 -->
+<section id="q1">
+  <h2>视频号免费短剧都有哪些类型</h2>
+
+  <h3 class="mt">视频号上正在播的，都是「被看低的人当众讨回公道」</h3>
+  <div class="shots">
+    <figure><img src="视频号免费短剧入行/img/s1.jpg" alt="出走后，她璀璨如初 剧照"><figcaption><b>前妻逆袭</b>「一百五十万不够，一个亿也不够」</figcaption></figure>
+    <figure><img src="视频号免费短剧入行/img/s2.jpg" alt="归途有风，后会有期 剧照"><figcaption><b>同学会逆袭</b>「那时候的透明人」</figcaption></figure>
+    <figure><img src="视频号免费短剧入行/img/s3.jpg" alt="新居风波 剧照"><figcaption><b>邻里讨公道</b>「结果第二天，全楼炸了」</figcaption></figure>
+    <figure><img src="视频号免费短剧入行/img/s4.jpg" alt="寒冬日梅花开 剧照"><figcaption><b>底层被羞辱</b>「我以为你爸得养你一辈子」</figcaption></figure>
+    <figure><img src="视频号免费短剧入行/img/s5.jpg" alt="尘茵得安 剧照"><figcaption><b>民国重生</b>「这一世我会离他远远的」</figcaption></figure>
+  </div>
+  <p class="note">2026-12-07 从视频号「免费剧集」下载实拆，引号里是开场第一句。</p>
+
+  <div class="row c2">
+    <div>
+      <h3>按题材：全网最火的</h3>
+      <div class="bars">
+        <div class="b"><span>现代</span><div class="t"><div class="f" style="width:100%"></div></div><span class="v">6295</span></div>
+        <div class="b"><span>都市日常</span><div class="t"><div class="f" style="width:93%"></div></div><span class="v">5828</span></div>
+        <div class="b"><span>打脸虐渣</span><div class="t"><div class="f a" style="width:86%"></div></div><span class="v">5432</span></div>
+        <div class="b"><span>逆袭</span><div class="t"><div class="f m" style="width:56%"></div></div><span class="v">3–4 千</span></div>
+        <div class="b"><span>大女主</span><div class="t"><div class="f m" style="width:56%"></div></div><span class="v">3–4 千</span></div>
+        <div class="b"><span>总裁 / 言情</span><div class="t"><div class="f m" style="width:56%"></div></div><span class="v">3–4 千</span></div>
+      </div>
+      <p class="note">抖音端真人剧 2026 上半年播放增量，单位亿次。视频号没公开分题材数据。潜力题材：马甲、闪婚、银发向（中老年偏爱视频号）。</p>
+    </div>
+    <div>
+      <h3>按做法：每分钟成本</h3>
+      <div class="kinds">
+        <div><b>真人实拍</b><span>要演员和场地</span><i></i></div>
+        <div><b>AI 仿真人</b><span>上面 5 部都是这种</span><i>约 1 万</i></div>
+        <div><b>AI 漫剧</b><span>画风更便宜，上架量增 3380%</span><i>1–3 千</i></div>
+        <div><b>互动剧</b><span>观众选分支</span><i></i></div>
+      </div>
+      <p class="note">元/分钟，含人工（新华网 2025-12-29）。变现方式 IAA 看广告免费占 71%（CBNData 2025-12），视频号「免费剧集」就是 IAA。</p>
+    </div>
+  </div>
+  <p class="src">出处：视频号免费剧集 5 部实拆；DataEye 2026 上半年真人微短剧报告（界面转载）；2026 微信公开课短剧专场（澎湃）；新华网 2025-12-29；CBNData 2025-12。</p>
+
+  <h3 class="mt">广电点名过的类型：真正下架的是低俗内容，热门题材多半是「不给推」</h3>
+  <table class="ban">
+    <tr><th>时间</th><th>文件</th><th>点名的类型</th><th>力度</th><th>具体管什么</th></tr>
+    <tr><td>2024-11-22</td><td>霸总管理提示</td><td><b>霸道总裁</b></td><td><span class="tag s">压量</span></td><td>片名不许带「霸总」；不许靠拜金、炫富、攀附豪门做爽点</td></tr>
+    <tr><td>2024-11</td><td>中老年题材管理提示</td><td><b>恶婆婆、恶奶奶</b></td><td><span class="tag s">改写法</span></td><td>扭转重男轻女、贪财算计的老人模板；鼓励孝老爱亲、老有所为</td></tr>
+    <tr><td>2026-01-08</td><td>儿童类管理提示</td><td><b>萌宝、亲子</b></td><td><span class="tag d">禁情节</span></td><td>禁止儿童演霸总、参与校园霸凌；禁止借穿越重生把孩子写成腹黑心机；禁止「啃小」炒作</td></tr>
+    <tr><td>2026-08-21</td><td>三农管理提示</td><td><b>农村题材</b></td><td><span class="tag s">改写法</span></td><td>不许扁平化、标签化塑造农民（摘要）</td></tr>
+    <tr><td>2026-12-01</td><td>专项治理推进会</td><td><b>霸总、重生、逆袭、甜宠、穿越</b></td><td><span class="tag d">不给推</span></td><td>大幅降占比；榜单、推荐、搜索、导航都不许加权。还能拍、能上线</td></tr>
+    <tr><td>2026-12-01</td><td>同一次会议</td><td><b>拜金炫富、不良婚恋、渲染暴力、封建糟粕、校霸</b></td><td><span class="tag x">清除</span></td><td>直接下线。今年全网已下线有害低俗短剧 19.5 万部次，清理同质化作品 28 万部次</td></tr>
+  </table>
+  <div class="legend"><span><i style="background:var(--acc)"></i>清除：下架</span><span><i style="background:var(--ink)"></i>禁情节、不给推：硬要求</span><span><i style="background:var(--line)"></i>压量、改写法：指导性</span></div>
+
+  <h3 class="mt">每次点名之后，别人改做了什么</h3>
+  <div class="swap">
+    <div>
+      <p class="from"><b>霸总</b><span>2024-11 压量</span></p><i class="arr"></i>
+      <ul>
+        <li><b>霸总换性子：</b><span>不霸道，改成「深情、托举女主」型。《盛夏芬德拉》2025-09-20 上线，4 天观看破 10 亿</span></li>
+        <li><b>年代家庭：</b><span>《家里家外》写重组家庭磨合，不靠狗血，被叫「短剧细糠」</span></li>
+        <li><b>爽文套路换小孩当主角：</b><span>萌宝成了独立赛道，2025 全年热力值 20 亿量级；DataEye 2025 年榜第一是萌宝剧《小小球神不好惹》</span></li>
+      </ul>
+    </div>
+    <div>
+      <p class="from"><b>萌宝</b><span>2026-01 禁情节</span></p><i class="arr"></i>
+      <ul>
+        <li><b>没查到接棒的赛道：</b><span>穿越到孩子身上读心、开金手指的爆款公式整体失效，红果 2026-02 一个月下架或要求修改 160 部（摘要）</span></li>
+        <li><b>往家庭温情靠：</b><span>《后妈只想苟，老公非要凑》改名《温柔后妈，暖了萌娃与全家》</span></li>
+      </ul>
+    </div>
+    <div>
+      <p class="from"><b>霸总、重生、逆袭、甜宠、穿越</b><span>2026-12 不给推</span></p><i class="arr"></i>
+      <ul>
+        <li><b>先改名：</b><span>《都重生了，谁还装富二代啊》改《都重生了，谁还绷着架子啊》；《千金有诈》改《身世有诈》；「财神」改「福星」</span></li>
+        <li><b>转玄幻仙侠：</b><span>有编剧说公司正在紧急讨论</span></li>
+        <li><b>往平台留下的标签里挪：</b><span>红果 12-05 的导航删掉重生、穿越、战神归来、虐恋、无敌神医，留下马甲、穿书、系统、闪婚、追妻、破镜重圆、家庭伦理、亲情、女性成长、年代爱情、悬疑推理、玄幻仙侠</span></li>
+        <li><b>多数在观望：</b><span>大量在写和在后期的项目叫停；有编剧估计八成从业者受影响</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="mt">落到你这件事上</h3>
+  <ul class="pts">
+    <li>视频号上正在播的「讨公道」，本质就是<b>逆袭、打脸</b>，正好在 12-01 点名的五类里：还能上架，但不会再被成片推荐。</li>
+    <li>保留「当众讨回公道」这股劲，换个装法：放进<b>家庭伦理、亲情、女性成长、年代</b>这类没被删的标签，片名不出现重生、逆袭、霸总。这是推断：依据是红果的导航改动，视频号的细则还没出。</li>
+    <li>别碰小孩当主角的爽剧。新规还要求<b>凡播必审、全量人审</b>，AI 跑量型的上线数会被卡，一天一部的节奏要先确认审核排得上。</li>
+  </ul>
+  <p class="src">出处：广电总局网络视听司霸总与中老年题材管理提示（澎湃转载「广电视界」，2024-11）；儿童类管理提示（新华网 2026-01-08，36氪转载「眸娱」）；三农管理提示（搜狐汇总，摘要）；专项治理推进会（澎湃、21财经 2026-12-02，什么值得买整理原文条款）；叫停项目、玄幻仙侠、八成从业者（蓝鲸新闻 2026-12-02，腾讯新闻）；改名与红果导航标签（腾讯新闻 2026-12-06）；盛夏芬德拉、家里家外（壹娱观察 2025-10-05，新浪）；红果 2 月下架 160 部（IT之家，摘要）。</p>
+</section>
+
+<!-- 2 -->
+<section id="q2">
+  <h2>从0开始做一部免费短剧的流程是什么</h2>
+
+  <h3 class="mt">准备 1 步，制作 9 步</h3>
+  <div class="strip">
+    <div class="pre"><div class="no">0</div><div class="h">主体与授权</div><div class="d">个体户或公司；小说签改编权</div></div>
+    <div><div class="no">1</div><div class="h">拆爆款</div><div class="d">只学结构，人物事件全换</div></div>
+    <div><div class="no">2</div><div class="h">写剧本</div><div class="d">60 集，人只改前 3 集</div></div>
+    <div><div class="no">3</div><div class="h">定角色</div><div class="d">三视图，60 集共用</div></div>
+    <div><div class="no">4</div><div class="h">拆分镜</div><div class="d">一句一镜</div></div>
+    <div><div class="no">5</div><div class="h">出首帧</div><div class="d">每镜 2 张挑 1</div></div>
+    <div class="hot"><div class="no">6</div><div class="h">生成视频</div><div class="d">图生视频，最耗时</div></div>
+    <div><div class="no">7</div><div class="h">配音字幕</div><div class="d">一句一屏</div></div>
+    <div><div class="no">8</div><div class="h">拼集</div><div class="d">加 AI 标识</div></div>
+    <div><div class="no">9</div><div class="h">提审上架</div><div class="d">平台发编号，上架分成</div></div>
+  </div>
+  <div class="phase"><span>准备</span><span>写</span><span>造</span><span>交</span><span>上架</span></div>
+
+  <h3 class="mt">做出来要长这样</h3>
+  <div class="shots shots4">
+    <figure><img src="视频号免费短剧入行/img/hook.jpg" alt="开场先亮结局 示例"><figcaption><b>开场先亮结局</b>第一句就砸冲突</figcaption></figure>
+    <figure><img src="视频号免费短剧入行/img/s3.jpg" alt="人物登场打名牌 示例"><figcaption><b>人物登场打名牌</b>竖排姓名加身份</figcaption></figure>
+    <figure><img src="视频号免费短剧入行/img/rev1.jpg" alt="一句一镜正反打 示例"><figcaption><b>一句一镜，正反打</b>平均 1–2 秒切一次</figcaption></figure>
+    <figure><img src="视频号免费短剧入行/img/rev2.jpg" alt="剧名常驻底部 AI 标识 示例"><figcaption><b>剧名常驻，底部 AI 标识</b>每集开头必须有标识，底部常驻是行业通行做法</figcaption></figure>
+  </div>
+
+  <div class="row c544">
+    <div>
+      <h3>上架门槛：AI 剧按投资分三类</h3>
+      <div class="ladder">
+        <div><span class="lv">一类</span><p><b>80 万以上，或涉政法军宗教</b>省级以上备案，拿发行许可证</p></div>
+        <div><span class="lv">二类</span><p><b>30 万到 80 万</b>省级审核，拿批准文件</p></div>
+        <div><span class="lv">三类</span><p><b>30 万以下</b>平台审核，片头标节目编号</p></div>
+      </div>
+      <p class="note">单集不少于 1 分钟；AI 剧提审必附 AI 制作证明视频。</p>
+    </div>
+    <div>
+      <h3>AI 标识：必须有，位置不限底部</h3>
+      <div class="mark">
+        <img src="视频号免费短剧入行/img/rev2.jpg" alt="AI 标识位置示例">
+        <ul class="callout">
+          <li class="hd">显式：每集开头</li>
+          <li>含「AI生成」</li>
+          <li>字高不小于短边 5%</li>
+          <li>停留不少于 2 秒，放边角</li><li class="na">底部常驻：行业惯例，非硬性</li>
+          <li class="hd gap">隐式：文件里</li>
+          <li>元数据写生成属性、提供者、编号</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <h3>播放越高，分成越高</h3>
+      <div class="steps">
+        <div style="height:74%">不足 3000 万<b>100%</b></div>
+        <div style="height:85%">3000 万起<b>115%</b></div>
+        <div style="height:89%">5000 万起<b>120%</b></div>
+        <div class="x" style="height:100%">1 亿起<b>135%</b></div>
+      </div>
+      <p class="note">IAA 分成最高 85%；上架 30 天的播放激励只发流量券，不能提现。</p>
+    </div>
+  </div>
+  <p class="src">出处：实拆截图；《微短剧发展管理办法》第 17、27、33 条（新华网原文，2026-09-01 施行）；广电分类提示（搜狐转载）；微信短剧内容中心 2026-11-20 公告（IT之家转述）；GB 45438-2025；视频号分成激励（什么值得买 2026-04）。</p>
+</section>
+
+<!-- 3 -->
+<section id="q3">
+  <h2>怎么样流水线批量化制作</h2>
+
+  <div class="row c2">
+    <div>
+      <h3>一部 60 集的量</h3>
+      <div class="funnel">
+        <div><b>2000+</b><span>镜头，1–1.8 秒一镜</span></div>
+        <div><b>240</b><span>条 15 秒生成</span></div>
+        <div class="x"><b>≈600</b><span>次，含重出 2.5 倍</span></div>
+        <div><b>3–5</b><span>个角色</span></div>
+      </div>
+      <h3 class="mt">一部的模型费（元，估）</h3>
+      <div class="bars">
+        <div class="b"><span>Seedance 2 mini 480p</span><div class="t"><div class="f a" style="width:29%"></div></div><span class="v">2350</span></div>
+        <div class="b"><span>照 Toonflow 案例</span><div class="t"><div class="f" style="width:48%"></div></div><span class="v">3900</span></div>
+        <div class="b"><span>Seedance 2 标准 720p</span><div class="t"><div class="f" style="width:100%"></div></div><span class="v">8200</span></div>
+      </div>
+      <p class="note">每集 1 分钟：秒单价 × 3600 秒 × 重出 2.5 倍（倍数没量过）。每集 1.5 分钟就乘 1.5。</p>
+    </div>
+    <div>
+      <h3>行业做一部 60 集要多少人、多少天</h3>
+      <div class="bars">
+        <div class="b"><span>真人短剧</span><div class="t"><div class="f m" style="width:100%"></div></div><span class="v">2–3 个月</span></div>
+        <div class="b"><span>头部 AI 漫剧团队</span><div class="t"><div class="f" style="width:33%"></div></div><span class="v">15 人 20 天</span></div>
+        <div class="b"><span>小云雀内测案例</span><div class="t"><div class="f a" style="width:13%"></div></div><span class="v">5 人 8 天</span></div>
+      </div>
+      <p class="note">真人短剧和 15 人 20 天出自 DataEye（钛媒体转载，单集 3–5 小时）；5 人 8 天是字节小云雀内测宣传（摘要）。条长按天数比。</p>
+      <h3 class="mt">要做到一天一部：3 个人各管一段，三部剧错开跑</h3>
+      <div class="gantt">
+        <div class="g hd"><span></span><span>第 1 天</span><span>第 2 天</span><span>第 3 天</span><span>第 4 天</span></div>
+        <div class="g"><span>编导 1–3 步</span><div class="bar p">剧 A</div><div class="bar p">剧 B</div><div class="bar p">剧 C</div><div class="bar p">剧 D</div></div>
+        <div class="g"><span>生成 4–6 步</span><span></span><div class="bar r">剧 A</div><div class="bar r">剧 B</div><div class="bar r">剧 C</div></div>
+        <div class="g"><span>后期 7–9 步</span><span></span><span></span><div class="bar s">剧 A 交付</div><div class="bar s">剧 B 交付</div></div>
+      </div>
+      <p class="note">第 3 天起每天交一部。这是推算，远高于上面的行业水平，公开报道里没核到这样的案例。</p>
+      <h3 class="mt">能批量，靠这三件事</h3>
+      <ul class="three">
+        <li><b>角色只做一次</b><span>三视图进资产库，60 集反复引用</span></li>
+        <li><b>一条装多镜</b><span>15 秒写 3–4 个镜头，生成次数砍到约四分之一</span></li>
+        <li><b>机器挑、并发跑</b><span>模型打分选片，排队跑、失败自动重试</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="mt">批量化的七道工序（红框两环，现成工作台大多没做）</h3>
+  <div class="flow">
+    <div class="n"><div class="k">工序</div><div class="h">剧本改写</div><div class="d">60 集钩子表</div></div>
+    <div class="n"><div class="k">工序</div><div class="h">资产库</div><div class="d">角色卡、音色卡</div></div>
+    <div class="n"><div class="k">工序</div><div class="h">分镜 JSON</div><div class="d">带格式检查</div></div>
+    <div class="n"><div class="k">工序</div><div class="h">图生视频</div><div class="d">每镜出多条候选</div></div>
+    <div class="n gap"><div class="k">关键</div><div class="h">自动选片</div><div class="d">打分挑一条</div></div>
+    <div class="n"><div class="k">工序</div><div class="h">配音对口型</div><div class="d">真人同期出声，漫剧后配</div></div>
+    <div class="n"><div class="k">工序</div><div class="h">整集拼接</div><div class="d">加标识、出证明</div></div>
+  </div>
+  <div class="flow solo" style="margin-top:16px">
+    <div class="n gap"><div class="k">关键，贯穿全程</div><div class="h">批量排产</div><div class="d">任务队列，分通道限并发，失败重试，每集一张成本账</div></div>
+    <div class="n" style="flex:2"><div class="k">自动选片怎么打分</div><div class="h">人脸像不像、口型对不对、剧情演没演、有没有穿帮</div><div class="d">取最高分；全不过就重抽，最多 2 轮，再不过转人工</div></div>
+  </div>
+  <p class="src">出处：视频号 5 部实拆（Whisper 转写、ffmpeg 切镜）；Toonflow 2 分钟 130 元案例（人人都是产品经理）；Seedance 单价为转售价实查；ViMax README（每关键帧 2 候选由模型挑）。</p>
+</section>
+
+<!-- 4 -->
+<section id="q4">
+  <h2>有哪些现成的成熟的短剧工作台</h2>
+
+  <div class="row">
+    <div>
+      <table class="mx">
+        <tr><th>工作台</th><th>剧本</th><th>角色</th><th>分镜</th><th>出视频</th><th>剪辑</th><th>多集</th><th>商用</th><th>一句话</th></tr>
+        <tr class="grp"><td colspan="9">开源：自己装，只付模型费</td></tr>
+        <tr><td><b>火宝短剧</b></td><td><i class="dot y"></i></td><td><i class="dot y"></i></td><td><i class="dot y"></i></td><td><i class="dot y"></i></td><td><i class="dot y"></i></td><td><i class="dot"></i></td><td class="lic bad">禁止</td><td>上手最快</td></tr>
+        <tr><td><b>Toonflow</b></td><td><i class="dot y"></i></td><td><i class="dot y"></i></td><td><i class="dot y"></i></td><td><i class="dot y"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td class="lic">MIT</td><td>3D 白模排站位</td></tr>
+        <tr><td><b>ViMax</b></td><td><i class="dot y"></i></td><td><i class="dot y"></i></td><td><i class="dot y"></i></td><td><i class="dot y"></i></td><td><i class="dot y"></i></td><td><i class="dot"></i></td><td class="lic">MIT</td><td>小说直转，唯一自动选片</td></tr>
+        <tr><td><b>DramaClaw</b></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td class="lic">留署名</td><td>为连续剧集设计</td></tr>
+        <tr class="grp"><td colspan="9">付费平台：开账号就能用</td></tr>
+        <tr><td><b>即梦短剧工作室</b></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot"></i></td><td>可</td><td>字节，年包 393 / 1099 元</td></tr>
+        <tr><td><b>LibTV</b></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot"></i></td><td>可</td><td>宫格批量分镜，团队积分池</td></tr>
+        <tr><td><b>Seko</b></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td>可</td><td>商汤，宣称 100 集连续</td></tr>
+        <tr><td><b>Updream</b></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td>可</td><td>B 站，风格存成模板</td></tr>
+        <tr><td><b>OiiOii</b></td><td><i class="dot c"></i></td><td><i class="dot c"></i></td><td><i class="dot"></i></td><td><i class="dot c"></i></td><td><i class="dot"></i></td><td><i class="dot c"></i></td><td>可</td><td>主打多集并发</td></tr>
+      </table>
+      <div class="legend"><span><i style="background:var(--ink)"></i>读过原文确认</span><span><i style="box-shadow:inset 0 0 0 2px var(--ink)"></i>厂商或媒体说有</span><span><i style="box-shadow:inset 0 0 0 2px var(--line)"></i>没核到</span></div>
+    </div>
+  </div>
+  <div class="row c2">
+    <div>
+      <h3>底下的视频模型：元 / 成片分钟</h3>
+      <div class="bars">
+        <div class="b"><span>Seedance 2.0</span><div class="t"><div class="f" style="width:100%"></div></div><span class="v">59.6</span></div>
+        <div class="b"><span>Vidu q3-pro</span><div class="t"><div class="f" style="width:75%"></div></div><span class="v">45</span></div>
+        <div class="b"><span>万相 wan2.6</span><div class="t"><div class="f" style="width:60%"></div></div><span class="v">36</span></div>
+        <div class="b"><span>MiniMax H3</span><div class="t"><div class="f a" style="width:50%"></div></div><span class="v">30</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>并发上限</h3>
+      <div class="bars">
+        <div class="b"><span>一天一部要</span><div class="t"><div class="f a" style="width:65%"></div></div><span class="v">6–7 路</span></div>
+        <div class="b"><span>Seedance 企业</span><div class="t"><div class="f" style="width:100%"></div></div><span class="v">10 路</span></div>
+        <div class="b"><span>Vidu 默认</span><div class="t"><div class="f m" style="width:50%"></div></div><span class="v">5 路</span></div>
+        <div class="b"><span>Seedance 个人</span><div class="t"><div class="f m" style="width:30%"></div></div><span class="v">3 路</span></div>
+      </div>
+      <p class="note">单价：Vidu、MiniMax、万相官方原文；Seedance 按 46 元每百万 token 折算。并发数为摘要。</p>
+    </div>
+  </div>
+
+  <ul class="pts">
+    <li>没有一家能直接发到视频号，上架都在视频号助手手动做。</li>
+  </ul>
+  <p class="src">出处：各仓库 README 与许可证（gh，2026-12-07）；开源 AI 短剧工作台综述（人人都是产品经理）；即梦、OiiOii 报道；15 个 AI 漫剧平台汇总（厂商宣传，AI 工具集）；Vidu、MiniMax、阿里云定价页。</p>
+</section>
+
+<section style="margin-top:64px">
+  <div class="next">
+    <div><b>目前查不到公开答案的</b><span>需要实测或问平台</span></div>
+    <div><b>个人能否上架</b><span>微信没有官方说法</span></div>
+    <div><b>分题材的完播和解锁</b><span>平台未公开</span></div>
+    <div><b>真实每分钟成本</b><span>上面是估算，重出率没人公开</span></div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
